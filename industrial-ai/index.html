@@ -39,6 +39,7 @@ section[style*="padding: 48px 0 16px"]{padding-left:0!important;padding-right:0!
 [style*="padding: 56px"],[style*="padding: 48px"]{padding:28px 20px!important}
 [style*="padding: 48px 40px"]{padding:24px 14px!important}
 .audecy-track img{transform:scale(.8)}
+.cap-grid{grid-template-columns:1fr!important}
 }
 </style>
 </head>
@@ -127,7 +128,7 @@ section[style*="padding: 48px 0 16px"]{padding-left:0!important;padding-right:0!
 <p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #8a6d22">Capabilities</p>
 <h2 style="margin: 0 0 12px; font-family: Newsreader, serif; font-weight: 400; font-size: 52px; line-height: 1.06; max-width: 760px">Sense the machine. Predict the fault. Act in time.</h2>
 <p style="margin: 0 0 48px; color: #555555; font-size: 17px; max-width: 620px">One industrial AI stack, from the sensor on the floor to the decision in the control room.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+<div class="cap-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
 
 <article style="border: 1px solid #ebe7dd; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
 <div style="background: #faf8f2; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
@@ -383,10 +384,10 @@ section[style*="padding: 48px 0 16px"]{padding-left:0!important;padding-right:0!
 </footer>
 </div>
 
-<script src="/assets/three.min.js" defer></script>
-<script src="/assets/room-env.js" defer></script>
-<script src="/assets/audecy-twin.js" defer></script>
-<script>
+<script data-cfasync="false" src="/assets/three.min.js"></script>
+<script data-cfasync="false" src="/assets/room-env.js"></script>
+<script data-cfasync="false" src="/assets/audecy-twin.js"></script>
+<script data-cfasync="false">
 (function(){
 const M = {
       ok: { label: 'Healthy', vib: '0.9', health: '97%', rul: '1 yr+', h: 97, alert: 'All drivetrain parameters normal.', reading: 'Drivetrain vibration 0.9 mm/s', readingSub: 'All frequency bands within limits', diag: 'No anomaly found', conf: '99% confidence', wo: 'No action required', woSub: 'Next inspection at scheduled service' },
@@ -408,7 +409,7 @@ function start(){
   try{AudecyTwin(document.getElementById('twinCanvas'),function(){return mode;},reduce);}catch(e){console.error(e);}
   try{AudecyPump(document.getElementById('pumpCanvas'),reduce);}catch(e){console.error(e);}
 }
-window.addEventListener('DOMContentLoaded',start);
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
 })();
 </script>
 </body>
