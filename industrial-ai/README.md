@@ -15,4 +15,5 @@ Static single page site. No build step.
 - Build output directory: `industrial-ai`
 
 The live demo button links to https://pumppdm.audecyai.com (separate Worker).
+Also includes /privacy-policy/ and /terms-and-conditions/ pages.
 The previous Next.js site lives in `audecy.ai/` and is unchanged.
