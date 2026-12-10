@@ -3,7 +3,7 @@ Privacy Policy
 
 CIN: U62099KA2026PTC221151
 Registered office: NITK Science & Technology Entrepreneurs' Park (NITK), Srinivasnagar, Surathkal, Mangalore, Dakshina Kannada 575025, Karnataka, India
-Version 1.0   |   Effective [DD/MM/YYYY]   |   Last updated [DD/MM/YYYY]
+Version 1.0   |   Effective 18/05/2026   |   Last updated 18/05/2026
 
 1. About this policy
 Audecy AI Technologies Private Limited ("Audecy", "we", "us", "our") builds and delivers applied AI, IoT and software products for enterprise and public sector clients. In the course of running our business we handle personal data belonging to our clients' staff, our suppliers and partners, people who visit our website or contact us, people who apply to work with us, and our own employees.
