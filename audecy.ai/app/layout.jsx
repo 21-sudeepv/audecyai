@@ -11,8 +11,22 @@ export const metadata = {
     url: 'https://audecyai.com',
   },
   icons: {
-    icon: '/logo.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
+  manifest: '/manifest.json',
+};
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Audecy AI Technologies Pvt. Ltd.',
+  url: 'https://audecyai.com',
+  logo: 'https://audecyai.com/icon-512.png',
 };
 
 export const viewport = {
@@ -40,6 +54,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <Navbar />
         {children}
       </body>
