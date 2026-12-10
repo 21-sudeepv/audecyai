@@ -1,0 +1,11 @@
+/faq            /           301
+/faq/           /           301
+/about          /#company   301
+/about/         /#company   301
+/team           /#company   301
+/team/          /#company   301
+/blogs          /           301
+/blogs/         /           301
+/blogs/*        /           301
+/privacy-policy        /privacy-policy/        301
+/terms-and-conditions  /terms-and-conditions/  301
