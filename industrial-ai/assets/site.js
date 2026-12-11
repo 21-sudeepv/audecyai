@@ -2,6 +2,7 @@
 (function () {
   var CAL_URL = 'https://calendly.com/business-audecyai/new-meeting-1';
   var MAIL = 'business@audecyai.com';
+  var W3F_KEY = 'b7f07507-bd86-408c-8693-0b075ac81ce3';
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
@@ -115,10 +116,12 @@
     var done = false;
     function go(saved) { if (done) return; done = true; btn.disabled = false; btn.textContent = 'Continue to pick a time'; openStep2(o, saved); }
     setTimeout(function () { go(false); }, 6000);
-    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: o.name, email: o.email, company: o.company, phone: o.phone || '', industry: o.industry, assets: o.assets, fleet: o.fleet || '', pains: o.pains, notes: o.notes || '', page: location.pathname }) })
-      .then(function (r) { return r.ok ? r.json() : { ok: false }; })
-      .then(function (j) { go(!!(j && j.ok)); })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: W3F_KEY, subject: 'AI audit request, ' + o.company, from_name: 'audecyai.com', replyto: o.email, botcheck: '',
+        name: o.name, email: o.email, company: o.company, phone: o.phone || '', industry: o.industry, assets_to_monitor: o.fleet || '',
+        which_assets: o.assets.join(', '), pain_points: o.pains.join(', '), notes: o.notes || '', page: location.pathname }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { go(!!(j && j.success)); })
       .catch(function () { go(false); });
   });
   var back = $('#audit-back');

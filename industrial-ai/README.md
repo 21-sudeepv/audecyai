@@ -21,6 +21,5 @@ The previous Next.js site lives in `audecy.ai/` and is unchanged.
 ## Dec 11 2026 update: lead generation
 - Pages: `/about/`, `/careers/`, `/insights/` with three articles. Old `/about`, `/team`, `/blogs`, `/faq` URLs redirect to them (`_redirects`).
 - `assets/site.css` and `assets/site.js`: mobile menu, demo scenario, expandable sections, AI audit form.
-- AI audit form posts to `/api/lead` (`functions/api/lead.js` at the repo root, a Cloudflare Pages Function), then opens Calendly (business-audecyai/new-meeting-1) prefilled with name, email and the form summary as answer a1.
-- To store leads, bind a D1 database as `LEADS_DB` (create the table with `db/leads.sql`) and/or set `LEAD_WEBHOOK` to a URL that should receive each lead. With neither set, the form still opens Calendly and offers a prefilled email instead.
+- AI audit form sends each lead to Web3Forms (access key in `assets/site.js`, form "Audecy AI audit", account business@audecyai.com), which emails it to business@audecyai.com. It then opens Calendly (business-audecyai/new-meeting-1) prefilled with name, email and the form summary as answer a1.
 - Calendly: add a custom question to the event type so the form summary (a1) shows in the booking.
