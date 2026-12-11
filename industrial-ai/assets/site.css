@@ -200,3 +200,22 @@ fieldset.f legend{padding:0;margin-bottom:6px}
 .facts span{display:block;font-size:14px;color:#555;margin-top:6px}
 @media (max-width:900px){.roles{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.page-hero{padding:40px 0 24px}.page-hero h1{font-size:40px}.cta-band{padding:28px 20px}.cta-band h2{font-size:28px}.prose{font-size:16px}}
+
+/* capability card panel (Dec 11 revision) */
+.cap-panel{border-radius:28px;padding:28px;background:linear-gradient(180deg,#f3ead2 0%,#f8f3e6 50%,#fbfaf6 100%)}
+.cap-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cap-card{background:rgba(255,255,255,.94);border:1px solid #ece6d6;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 44px rgba(60,48,20,.08)}
+.cap-vis{background:#fdfbf5;border:1px solid #f0e9d8;border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.cap-vis svg{display:block;width:100%;height:auto;max-height:170px}
+.cap-card h3{margin:0;font-family:var(--serif);font-weight:500;font-size:26px}
+.cap-card p{margin:0;color:var(--muted);font-size:15px}
+.cap-card .cap-more{margin-top:6px}
+.cap-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.cap-mini{background:rgba(255,255,255,.8);border:1px solid #ece6d6;border-radius:18px;padding:20px}
+.cap-mini h3{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:20px}
+.cap-mini p{margin:0;font-size:14px;color:var(--muted)}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.case .client{font-size:13px;color:var(--soft);font-weight:500}
+.cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.cap-row{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.cap-panel{padding:14px;border-radius:20px}.cap-grid2{grid-template-columns:1fr}.cap-row{grid-template-columns:1fr}.cases{grid-template-columns:1fr}}
