@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics informed ML: useful before your first failure | Audecy AI</title>
+<meta name="description" content="Why models that know the physics beat pure data models when failures are rare, and how we build them for industrial assets.">
+<meta property="og:title" content="Physics informed ML: useful before your first failure | Audecy AI">
+<meta property="og:description" content="Why models that know the physics beat pure data models when failures are rare, and how we build them for industrial assets.">
+<meta property="og:url" content="https://audecyai.com/insights/physics-informed-ml/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://audecyai.com/insights/physics-informed-ml/">
+<link rel="icon" href="/favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=5">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta property="og:image" content="https://audecyai.com/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style>
+body{margin:0;background:#ffffff;color:#141414;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+a{color:#111111}a:hover{color:#8a6d22}
+@media (max-width:760px){header nav.desk-nav{display:none!important}header{padding:14px 20px!important}header a span[style*="font-size: 27px"]{font-size:21px!important}footer{padding-left:20px!important;padding-right:20px!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Physics informed ML: useful before your first failure", "description": "Why models that know the physics beat pure data models when failures are rare, and how we build them for industrial assets.", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Sudeep V"}, "publisher": {"@type": "Organization", "name": "Audecy AI Technologies Pvt. Ltd.", "logo": {"@type": "ImageObject", "url": "https://audecyai.com/icon-512.png"}}, "mainEntityOfPage": "https://audecyai.com/insights/physics-informed-ml/"}</script>
+</head>
+<body>
+<header style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px">
+<a href="/" aria-label="Audecy AI home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #141414"><img src="/assets/audecy-mark.png?v=5" width="44" height="44" alt="" style="display: block"><span style="font-family: Newsreader, Georgia, serif; font-size: 27px; font-weight: 500">Audecy <span style="color: #a8862f">AI</span></span></a>
+<nav class="desk-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; flex: 1 1 auto"><a href="/#cap" style="color: #555555; text-decoration: none">Capabilities</a><a href="/#work" style="color: #555555; text-decoration: none">Case studies</a><a href="/#ind" style="color: #555555; text-decoration: none">Industries</a><a href="/#engage" style="color: #555555; text-decoration: none">How we work</a><a href="/insights/" style="color: #555555; text-decoration: none">Insights</a><a href="/about/" style="color: #555555; text-decoration: none">Company</a><a href="/#sim" style="display: inline-flex; align-items: center; gap: 8px; color: #141414; font-weight: 600; text-decoration: none"><span style="width: 8px; height: 8px; border-radius: 50%; background: #c9a84c; box-shadow: 0 0 0 4px #f3ead2"></span>Live demo</a></nav>
+<a class="head-cta" href="/#audit" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #141414; color: #ffffff; font-weight: 600; font-size: 15px; text-decoration: none">Book an AI audit</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="/#cap">Capabilities</a><a href="/#work">Case studies</a><a href="/#ind">Industries</a><a href="/#engage">How we work</a><a href="/insights/">Insights</a><a href="/about/">Company</a><a href="/#sim">Live demo</a><a class="btn" href="/#audit">Book an AI audit</a></nav>
+</header>
+<main>
+<div class="wrap">
+<article>
+<section class="page-hero" style="padding-bottom: 24px"><div class="crumb"><a href="/">Home</a> / <a href="/insights/">Insights</a></div><p class="eyebrow" style="margin: 0 0 10px">Digital twins, 7 min read</p><h1 style="font-size: 56px">Physics informed ML: useful before your first failure</h1><p>Why models that know the physics beat pure data models when failures are rare, and how we build them for industrial assets.</p>
+<div class="byline"><img src="/assets/team-sudeep.jpg" alt="" width="40" height="40"><span><strong style="color: #141414">Sudeep V</strong>, Founder and CEO, Audecy AI. 11 December 2026</span></div></section>
+<div class="prose">
+<p>Most machine learning needs examples of the thing you want to predict. Industrial failures are the opposite of plentiful. A well run plant might see a handful of bearing failures a year across hundreds of motors, and each one is recorded in a different way, if at all. That is the gap physics informed machine learning fills.</p>
+
+<h2>The cold start problem</h2>
+<p>A pure data model learns patterns from history. Give it thousands of labelled failures and it will do well. Give it six, logged by three different shifts with free text notes, and it will either learn nothing or learn the wrong thing, such as which technician wrote the report. In our experience this is the main reason predictive maintenance pilots stall: the models are fine, the failure data is not there.</p>
+
+<h2>What "physics informed" means in practice</h2>
+<p>It is not one technique. It is a way of putting known engineering into the model so it needs less data to be right. We use four patterns, often together:</p>
+<ul>
+<li><strong>Physics based features.</strong> Bearing defect frequencies from geometry, gear mesh frequencies from tooth counts, slip and rotor bar frequencies for induction motors. The model looks where the physics says faults appear.</li>
+<li><strong>Simulated training data.</strong> A calibrated simulation of the asset generates realistic fault signatures, including the slow precursors before failure, so the model has seen a fault before your machine ever has one.</li>
+<li><strong>Physics constrained learning.</strong> The training loss penalises predictions that break known laws, such as a pump curve or an energy balance, so the model cannot drift into impossible answers.</li>
+<li><strong>Hybrid twins.</strong> A first principles model predicts what each sensor should read, and a data model learns only the residual: the part the physics does not explain. Anomalies show up as residuals that grow.</li>
+</ul>
+
+<h2>A worked example: a centrifugal pump</h2>
+<p>Take a motor driven pump. From the nameplate and the pump curve we know the relationship between speed, flow, head and power. A twin built on those relationships predicts motor current and discharge pressure for the current operating point. When measured current runs higher than the twin expects at the same head and flow, something is absorbing energy: a rubbing seal, a worn wear ring, a partly blocked impeller. The data model then classifies which of those it is, using vibration and temperature as extra evidence.</p>
+<p>Because the twin carries the operating point, the detector does not raise false alarms every time the process changes duty. That single property is often what makes plant teams trust alerts rather than mute them.</p>
+<blockquote>Physics tells the model what normal should look like. Data tells it how this particular machine differs.</blockquote>
+
+<h2>Sim to real transfer</h2>
+<p>Simulated data is only useful if the simulation matches reality closely enough. We calibrate the twin on a few weeks of your machine's normal running, then validate it against real recordings before any model trained on simulated faults goes live. On elevator work we built simulations with realistic motor physics, traffic profiles, sensor noise and dropout, and pre fault precursor signatures drawn from published studies, then tested transfer on real ride recordings. When the twin and reality disagree, the twin is corrected first.</p>
+
+<h2>Where it works best</h2>
+<p>Physics informed models shine on assets whose failure physics is well understood and whose operating conditions vary: rotating equipment, drivetrains, hydraulics, lifts and HVAC. They matter less on fleets with deep labelled failure histories, where pure data models have enough to learn from. Most Indian plants and many global ones fall into the first group.</p>
+
+<h2>What to ask for</h2>
+<ul>
+<li>Which physical relationships does the model use, and where did their parameters come from?</li>
+<li>How was the twin validated against your real machine, not a test rig?</li>
+<li>What happens when you change product, speed or load: does the false alarm rate rise?</li>
+</ul>
+<p>Our <a href="/#sim">pump digital twin demo</a> lets you inject faults and watch how the model separates them. To see what this would look like on your assets, <a href="/#audit">book an AI audit</a>.</p>
+</div>
+</article>
+<div class="cta-band"><h2>Start with the machine that costs you the most.</h2><a class="btn" href="/#audit">Book an AI audit</a></div>
+<section style="margin-bottom: 40px"><p class="eyebrow">Keep reading</p><div class="posts" style="grid-template-columns: repeat(2, minmax(0,1fr))"><a class="post" href="/insights/remaining-useful-life/"><span class="meta">Predictive maintenance, 7 min read</span><h3>Remaining useful life: what it really tells you</h3><span class="more">Read article</span></a><a class="post" href="/insights/edge-ai-vibration/"><span class="meta">Industrial IoT, 6 min read</span><h3>Edge AI for vibration: what runs next to the machine</h3><span class="more">Read article</span></a></div></section>
+</div>
+<style>@media (max-width:760px){.page-hero h1[style]{font-size:36px!important}.posts[style]{grid-template-columns:1fr!important}}</style>
+</main>
+<footer style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 48px; display: flex; flex-wrap: wrap; gap: 32px 64px; font-size: 14px; color: #555555">
+<div style="flex: 1 1 280px"><div style="font-family: Newsreader, serif; font-size: 24px; color: #141414">Audecy <span style="color: #a8862f">AI</span></div><p style="margin: 8px 0 0">Audecy AI Technologies Pvt. Ltd.<br>NITK STEP, Srinivasnagar, Mangaluru 575025<br>India, Singapore, UK and GCC</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Capabilities</strong><a href="/#cap" style="color: #555555">Predictive maintenance</a><a href="/#cap" style="color: #555555">Anomaly detection</a><a href="/#cap" style="color: #555555">Digital twins</a><a href="/#cap" style="color: #555555">Vision inspection</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Company</strong><a href="/about/" style="color: #555555">About</a><a href="/careers/" style="color: #555555">Careers</a><a href="/insights/" style="color: #555555">Insights</a><a href="/#faq" style="color: #555555">FAQ</a><a href="https://pumppdm.audecyai.com" target="_blank" rel="noopener" style="color: #555555">Live simulation</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Contact</strong><a href="/#audit" style="color: #555555">Book an AI audit</a><a href="mailto:business@audecyai.com" style="color: #555555">business@audecyai.com</a><a href="tel:+919133865537" style="color: #555555">+91 91338 65537</a></div>
+<div style="flex: 1 1 100%; border-top: 1px solid #eeeeee; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px"><span>© 2026 Audecy AI Technologies Pvt. Ltd.</span><a href="/privacy-policy/" style="color: #555555">Privacy Policy</a><a href="/terms-and-conditions/" style="color: #555555">Terms and Conditions</a></div>
+</footer>
+<script src="/assets/site.js?v=6" defer></script>
+</body>
+</html>

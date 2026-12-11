@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remaining useful life: what it really tells you | Audecy AI</title>
+<meta name="description" content="How health indices and degradation models turn a vibration trend into a time to failure, and when to trust the number.">
+<meta property="og:title" content="Remaining useful life: what it really tells you | Audecy AI">
+<meta property="og:description" content="How health indices and degradation models turn a vibration trend into a time to failure, and when to trust the number.">
+<meta property="og:url" content="https://audecyai.com/insights/remaining-useful-life/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://audecyai.com/insights/remaining-useful-life/">
+<link rel="icon" href="/favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=5">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta property="og:image" content="https://audecyai.com/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style>
+body{margin:0;background:#ffffff;color:#141414;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+a{color:#111111}a:hover{color:#8a6d22}
+@media (max-width:760px){header nav.desk-nav{display:none!important}header{padding:14px 20px!important}header a span[style*="font-size: 27px"]{font-size:21px!important}footer{padding-left:20px!important;padding-right:20px!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Remaining useful life: what it really tells you", "description": "How health indices and degradation models turn a vibration trend into a time to failure, and when to trust the number.", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Sudeep V"}, "publisher": {"@type": "Organization", "name": "Audecy AI Technologies Pvt. Ltd.", "logo": {"@type": "ImageObject", "url": "https://audecyai.com/icon-512.png"}}, "mainEntityOfPage": "https://audecyai.com/insights/remaining-useful-life/"}</script>
+</head>
+<body>
+<header style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px">
+<a href="/" aria-label="Audecy AI home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #141414"><img src="/assets/audecy-mark.png?v=5" width="44" height="44" alt="" style="display: block"><span style="font-family: Newsreader, Georgia, serif; font-size: 27px; font-weight: 500">Audecy <span style="color: #a8862f">AI</span></span></a>
+<nav class="desk-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; flex: 1 1 auto"><a href="/#cap" style="color: #555555; text-decoration: none">Capabilities</a><a href="/#work" style="color: #555555; text-decoration: none">Case studies</a><a href="/#ind" style="color: #555555; text-decoration: none">Industries</a><a href="/#engage" style="color: #555555; text-decoration: none">How we work</a><a href="/insights/" style="color: #555555; text-decoration: none">Insights</a><a href="/about/" style="color: #555555; text-decoration: none">Company</a><a href="/#sim" style="display: inline-flex; align-items: center; gap: 8px; color: #141414; font-weight: 600; text-decoration: none"><span style="width: 8px; height: 8px; border-radius: 50%; background: #c9a84c; box-shadow: 0 0 0 4px #f3ead2"></span>Live demo</a></nav>
+<a class="head-cta" href="/#audit" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #141414; color: #ffffff; font-weight: 600; font-size: 15px; text-decoration: none">Book an AI audit</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="/#cap">Capabilities</a><a href="/#work">Case studies</a><a href="/#ind">Industries</a><a href="/#engage">How we work</a><a href="/insights/">Insights</a><a href="/about/">Company</a><a href="/#sim">Live demo</a><a class="btn" href="/#audit">Book an AI audit</a></nav>
+</header>
+<main>
+<div class="wrap">
+<article>
+<section class="page-hero" style="padding-bottom: 24px"><div class="crumb"><a href="/">Home</a> / <a href="/insights/">Insights</a></div><p class="eyebrow" style="margin: 0 0 10px">Predictive maintenance, 7 min read</p><h1 style="font-size: 56px">Remaining useful life: what it really tells you</h1><p>How health indices and degradation models turn a vibration trend into a time to failure, and when to trust the number.</p>
+<div class="byline"><img src="/assets/team-sudeep.jpg" alt="" width="40" height="40"><span><strong style="color: #141414">Sudeep V</strong>, Founder and CEO, Audecy AI. 11 December 2026</span></div></section>
+<div class="prose">
+<p>Remaining useful life, or RUL, is the number every maintenance head asks for first: how long until this machine fails? It is also the number most often oversold. A good RUL estimate can move a repair from a crisis into a planned shutdown. A bad one either cries wolf or arrives too late. This note explains how we build RUL estimates at Audecy and how to judge whether one deserves your trust.</p>
+
+<h2>RUL is a forecast, not a measurement</h2>
+<p>No sensor measures remaining life. Sensors measure vibration, current, temperature or pressure. RUL comes from three steps layered on top of those signals:</p>
+<ol>
+<li><strong>Detect</strong> that the machine has left its normal behaviour.</li>
+<li><strong>Diagnose</strong> which failure mode is developing, for example outer race bearing wear rather than misalignment.</li>
+<li><strong>Project</strong> how fast that failure mode progresses towards a threshold where the machine can no longer do its job.</li>
+</ol>
+<p>Skipping the first two steps is the most common mistake we see. A single RUL number for "the pump" means little, because a bearing, a seal and an impeller each degrade at different rates and fail in different ways. RUL only makes sense per failure mode.</p>
+
+<h2>Step one: a health index you can read</h2>
+<p>We compress the raw signals into a health index between 0 and 100 for each component. For a rolling element bearing that index draws on features such as RMS velocity, kurtosis, crest factor and, most importantly, the energy at the bearing defect frequencies in the envelope spectrum. Those defect frequencies come straight from the bearing geometry and shaft speed, which is why they show up weeks before overall vibration crosses an ISO limit.</p>
+<p>A useful health index has three properties. It is monotonic, so it only trends one way as damage grows. It is robust, so it does not jump with load or speed changes. And it is explainable, so an engineer can see which feature moved it.</p>
+
+<h2>Step two: a degradation model</h2>
+<p>Once a fault is confirmed, we fit a degradation model to the health index. In practice we use one of three families depending on how much history exists:</p>
+<table>
+<tr><th>Approach</th><th>When it fits</th><th>Watch out for</th></tr>
+<tr><td>Physics informed trend models</td><td>Few or no recorded failures, known failure physics (bearings, gears, insulation)</td><td>Needs good operating data such as speed and load</td></tr>
+<tr><td>Similarity based models</td><td>Dozens of past run to failure histories on similar assets</td><td>History must match today's duty cycle</td></tr>
+<tr><td>Learned sequence models</td><td>Large fleets with many labelled failures</td><td>Data hungry, harder to explain</td></tr>
+</table>
+<p>For most plants the first family wins. Failures are rare and every one is expensive, so you cannot wait for a hundred of them to train a model. A physics informed model starts from how a bearing or gear is known to degrade and calibrates the rate on your machine's own data.</p>
+
+<h2>Step three: always give a range</h2>
+<p>An RUL of "24 days" invites false precision. We report a range with a confidence level, for example 18 to 31 days at 80 percent, and we narrow it as more data arrives. Early in a fault the range is wide. Close to failure it tightens. That behaviour is a feature: it tells the planner when the estimate is firm enough to order parts and book a crane.</p>
+<blockquote>The question is not whether RUL is exact. It is whether it is early enough and right often enough to change a decision.</blockquote>
+
+<h2>How to judge an RUL system</h2>
+<p>Ask any vendor, including us, for these four things before you rely on the numbers:</p>
+<ul>
+<li><strong>A back test on your own history.</strong> Replay past months of data and show when the system would have alerted and what RUL it would have given before each real failure.</li>
+<li><strong>Precision at the top of the list.</strong> If the system ranks your fleet by risk, how many of the top 20 actually had a failure or a callback? On an elevator fleet we worked on, 11 of the 20 lifts ranked most at risk had a breakdown callback in back testing.</li>
+<li><strong>Lead time.</strong> How many days before failure did the first credible warning appear? A correct prediction two hours out rarely helps.</li>
+<li><strong>Evidence per alert.</strong> Every estimate should come with the features and spectra behind it, so your engineers can agree or push back.</li>
+</ul>
+
+<h2>Where RUL pays back</h2>
+<p>The value is rarely in the number itself. It comes from what the number lets you do: plan the repair into a scheduled stop, order the bearing before it is urgent, send the technician to the right lift first, and stop replacing healthy parts on a fixed calendar. That is why we tie every RUL output to a work order in your maintenance system rather than leaving it on a dashboard.</p>
+<p>If you want to see this on a real failure, step through the pump scenario in our <a href="/#sim">live demo</a>, or <a href="/#audit">book an AI audit</a> and we will look at the assets that matter most to you.</p>
+</div>
+</article>
+<div class="cta-band"><h2>Start with the machine that costs you the most.</h2><a class="btn" href="/#audit">Book an AI audit</a></div>
+<section style="margin-bottom: 40px"><p class="eyebrow">Keep reading</p><div class="posts" style="grid-template-columns: repeat(2, minmax(0,1fr))"><a class="post" href="/insights/physics-informed-ml/"><span class="meta">Digital twins, 7 min read</span><h3>Physics informed ML: useful before your first failure</h3><span class="more">Read article</span></a><a class="post" href="/insights/edge-ai-vibration/"><span class="meta">Industrial IoT, 6 min read</span><h3>Edge AI for vibration: what runs next to the machine</h3><span class="more">Read article</span></a></div></section>
+</div>
+<style>@media (max-width:760px){.page-hero h1[style]{font-size:36px!important}.posts[style]{grid-template-columns:1fr!important}}</style>
+</main>
+<footer style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 48px; display: flex; flex-wrap: wrap; gap: 32px 64px; font-size: 14px; color: #555555">
+<div style="flex: 1 1 280px"><div style="font-family: Newsreader, serif; font-size: 24px; color: #141414">Audecy <span style="color: #a8862f">AI</span></div><p style="margin: 8px 0 0">Audecy AI Technologies Pvt. Ltd.<br>NITK STEP, Srinivasnagar, Mangaluru 575025<br>India, Singapore, UK and GCC</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Capabilities</strong><a href="/#cap" style="color: #555555">Predictive maintenance</a><a href="/#cap" style="color: #555555">Anomaly detection</a><a href="/#cap" style="color: #555555">Digital twins</a><a href="/#cap" style="color: #555555">Vision inspection</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Company</strong><a href="/about/" style="color: #555555">About</a><a href="/careers/" style="color: #555555">Careers</a><a href="/insights/" style="color: #555555">Insights</a><a href="/#faq" style="color: #555555">FAQ</a><a href="https://pumppdm.audecyai.com" target="_blank" rel="noopener" style="color: #555555">Live simulation</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #141414; font-weight: 600">Contact</strong><a href="/#audit" style="color: #555555">Book an AI audit</a><a href="mailto:business@audecyai.com" style="color: #555555">business@audecyai.com</a><a href="tel:+919133865537" style="color: #555555">+91 91338 65537</a></div>
+<div style="flex: 1 1 100%; border-top: 1px solid #eeeeee; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px"><span>© 2026 Audecy AI Technologies Pvt. Ltd.</span><a href="/privacy-policy/" style="color: #555555">Privacy Policy</a><a href="/terms-and-conditions/" style="color: #555555">Terms and Conditions</a></div>
+</footer>
+<script src="/assets/site.js?v=6" defer></script>
+</body>
+</html>
