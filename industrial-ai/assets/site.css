@@ -250,3 +250,13 @@ fieldset.f legend{padding:0;margin-bottom:6px}
 @media (max-width:1000px){.hrow-track>*,.hrow-track.two>*{flex-basis:calc((100% - 20px)/1.6)}}
 @media (max-width:600px){.hrow-track{gap:12px}.hrow-track>*,.hrow-track.two>*{flex-basis:82%}.hrow-nav{margin-top:0}.metrics strong{font-size:24px}}
 .hrow.fits .hrow-nav{display:none}
+
+/* founder block on About (Dec 11) */
+.team-about{grid-template-columns:1fr}
+.founder{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:start;border:1px solid var(--line);border-radius:24px;padding:28px}
+.founder img{width:100%;height:auto;border-radius:18px;display:block;background:#111}
+.founder .role{font-size:14px;color:var(--gold-d);font-weight:600}
+.founder h3{margin:2px 0 14px;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1}
+.founder p{margin:0 0 14px;color:#333;font-size:16px;line-height:1.7}
+.person img{object-position:center 30%}
+@media (max-width:760px){.founder{grid-template-columns:1fr;padding:18px;gap:20px}.founder img{max-width:320px}.founder h3{font-size:32px}}
