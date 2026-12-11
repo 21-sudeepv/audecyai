@@ -134,3 +134,17 @@
     });
   });
 })();
+
+/* hero explainer: play muted when in view, sound toggle */
+(function () {
+  var v = document.getElementById('pdmVideo'); if (!v) return;
+  var b = document.querySelector('.hv-sound');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (b) b.addEventListener('click', function () { v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); b.hidden = true; });
+  v.addEventListener('volumechange', function () { if (b && !v.muted) b.hidden = true; });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (v.paused && v.muted) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else if (v.muted && !v.paused) { v.pause(); } });
+  }, { threshold: 0.35 });
+  io.observe(v);
+})();

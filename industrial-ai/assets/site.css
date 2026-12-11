@@ -219,3 +219,14 @@ fieldset.f legend{padding:0;margin-bottom:6px}
 .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){.cap-row{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.cap-panel{padding:14px;border-radius:20px}.cap-grid2{grid-template-columns:1fr}.cap-row{grid-template-columns:1fr}.cases{grid-template-columns:1fr}}
+
+/* hero explainer video (Dec 11) */
+.hero-vid{margin:56px auto 0;max-width:1180px;border-radius:24px;padding:14px;background:linear-gradient(180deg,#f3ead2 0%,#f8f3e6 55%,#eeeae0 100%);text-align:left}
+.hv-frame{position:relative;border-radius:16px;overflow:hidden;background:#0d0d0d;aspect-ratio:16/9;box-shadow:0 30px 60px rgba(60,48,20,.18)}
+.hv-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0d0d0d}
+.hv-sound{position:absolute;top:14px;right:14px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,20,.65);color:#e9d9a8;font:600 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+.hv-sound[hidden]{display:none}
+.hv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 10px 6px}
+.hv-bar strong{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink)}
+.hv-bar span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.hero-vid{margin-top:36px;padding:8px;border-radius:18px}.hv-frame{border-radius:12px}.hv-bar .btn{width:100%}}
