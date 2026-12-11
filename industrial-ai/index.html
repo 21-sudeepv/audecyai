@@ -102,32 +102,22 @@ section[style*="padding: 48px 0 16px"]{padding-left:0!important;padding-right:0!
 </section>
 
 <section id="sim" style="max-width: 1360px; margin: 0 auto; padding: 72px 40px 40px">
-<div style="background: #141414; color: #ffffff; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
-<div style="flex: 1 1 420px; padding: 48px; display: flex; flex-direction: column; gap: 20px">
-<div>
-<p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #d9bd6a">Live demo</p>
-<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 400; font-size: 46px; line-height: 1.06">Break a pump. Watch our AI catch it.</h2>
-<p style="margin: 14px 0 0; color: #c9c4b8; font-size: 16px">Below is how a bearing failure plays out on a 75 kW cooling water pump in a foundry. Step through it, then open the live twin and inject the fault yourself.</p>
+<div class="demo">
+<div class="demo-copy">
+<p class="eyebrow" style="color: #d9bd6a">Live demo</p>
+<h2>Break a pump. Watch our AI catch it.</h2>
+<p class="demo-lede">A live digital twin of an industrial motor pump, running in your browser. No sign up needed.</p>
+<ol class="demo-steps">
+<li><b>1</b><div><strong>Inject a fault</strong><span>Bearing wear, misalignment or cavitation.</span></div></li>
+<li><b>2</b><div><strong>See it diagnosed</strong><span>The fault, where it is and why, in seconds.</span></div></li>
+<li><b>3</b><div><strong>Get a time to failure</strong><span>And the work order your team would receive.</span></div></li>
+</ol>
+<div class="demo-cta"><a href="https://pumppdm.audecyai.com" target="_blank" rel="noopener" class="btn btn-gold">Open the live twin <span aria-hidden="true">&#8599;</span></a><span>pumppdm.audecyai.com</span></div>
 </div>
-<div class="scn" id="scenario">
-<div class="scn-steps" role="group" aria-label="Scenario timeline"><button type="button" aria-pressed="true">Day 0</button><button type="button" aria-pressed="false">Day 12</button><button type="button" aria-pressed="false">Day 19</button><button type="button" aria-pressed="false">Day 38</button></div>
-<div class="scn-card" aria-live="polite">
-<div style="font-size: 12px; font-weight: 600; color: #d9bd6a" data-s="t">Day 0, normal running</div>
-<h3 data-s="h">Baseline learned</h3>
-<p data-s="p">The model has learned how this pump vibrates.</p>
-<svg class="scn-chart" viewBox="0 0 320 110" preserveAspectRatio="none" role="img" aria-label="Bearing vibration trend over 45 days with the ISO alarm limit"></svg>
-<div class="scn-kpis"><div><strong data-s="vib">1.8</strong>mm/s vibration</div><div><strong data-s="health">96%</strong>health index</div><div><strong data-s="rul">No fault</strong>time to failure</div></div>
-</div>
-<p style="margin: 0; font-size: 12px; color: #8f897c">Illustrative scenario built on a typical rolling element bearing failure.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://pumppdm.audecyai.com" target="_blank" rel="noopener" class="btn btn-gold">Open the live twin</a><a href="#audit" class="btn" style="background: transparent; border: 1px solid #4a463d">Try it on your pump</a></div>
-</div>
-<div style="flex: 1.2 1 460px; min-width: 0; position: relative; min-height: 420px; background: radial-gradient(ellipse at 55% 60%, #2a2519 0%, #141414 70%)">
-<canvas id="pumpCanvas" role="img" aria-label="3D render of an industrial motor pump with live sensors" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
-<div style="position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px">
-<span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e9d9a8">Motor current</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e9d9a8">Bearing vibration</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e9d9a8">Discharge pressure</span>
-</div>
-</div>
+<a class="demo-vis" href="https://pumppdm.audecyai.com" target="_blank" rel="noopener" aria-label="Open the live pump twin">
+<canvas id="pumpCanvas" role="img" aria-label="3D render of an industrial motor pump with live sensors"></canvas>
+<span class="demo-live"><i></i>Live twin</span>
+</a>
 </div>
 </section>
 

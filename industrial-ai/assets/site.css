@@ -260,3 +260,22 @@ fieldset.f legend{padding:0;margin-bottom:6px}
 .founder p{margin:0 0 14px;color:#333;font-size:16px;line-height:1.7}
 .person img{object-position:center 30%}
 @media (max-width:760px){.founder{grid-template-columns:1fr;padding:18px;gap:20px}.founder img{max-width:320px}.founder h3{font-size:32px}}
+
+/* live demo card (Dec 11 redesign) */
+.demo{background:#141414;color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+.demo-copy{padding:56px 48px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.demo-copy h2{margin:0;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.06}
+.demo-copy .eyebrow{margin:0 0 -10px}
+.demo-lede{margin:0;color:#c9c4b8;font-size:16px;max-width:440px}
+.demo-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.demo-steps li{display:flex;gap:14px;align-items:flex-start}
+.demo-steps b{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #4a463d;color:#d9bd6a;font:600 13px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.demo-steps strong{display:block;font-weight:600;font-size:15px}
+.demo-steps span{font-size:14px;color:#a9a397}
+.demo-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:6px}
+.demo-cta>span{font-size:13px;color:#8f897c}
+.demo-vis{position:relative;display:block;min-height:440px;background:radial-gradient(ellipse at 55% 60%,#2a2519 0%,#141414 70%)}
+.demo-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.demo-live{position:absolute;left:20px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9d9a8;font-size:12px;font-weight:600}
+.demo-live i{width:7px;height:7px;border-radius:50%;background:#c9a84c;box-shadow:0 0 0 3px rgba(201,168,76,.25)}
+@media (max-width:900px){.demo{grid-template-columns:1fr}.demo-copy{padding:32px 22px}.demo-copy h2{font-size:32px}.demo-vis{min-height:300px;order:-1}.demo-cta .btn{width:100%}}
