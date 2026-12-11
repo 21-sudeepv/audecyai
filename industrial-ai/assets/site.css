@@ -279,3 +279,5 @@ fieldset.f legend{padding:0;margin-bottom:6px}
 .demo-live{position:absolute;left:20px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9d9a8;font-size:12px;font-weight:600}
 .demo-live i{width:7px;height:7px;border-radius:50%;background:#c9a84c;box-shadow:0 0 0 3px rgba(201,168,76,.25)}
 @media (max-width:900px){.demo{grid-template-columns:1fr}.demo-copy{padding:32px 22px}.demo-copy h2{font-size:32px}.demo-vis{min-height:300px;order:-1}.demo-cta .btn{width:100%}}
+.demo-vis{overflow:hidden}.demo-vis canvas{transform:translateY(9%)}@media (max-width:900px){.demo-vis canvas{transform:translateY(6%)}}
+@media (max-width:900px){.demo-vis{min-height:340px}.demo-vis canvas{transform:translateY(12%)}}
