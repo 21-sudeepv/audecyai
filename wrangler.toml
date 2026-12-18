@@ -1,0 +1,11 @@
+name = "designagent"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[vars]
+PER_VISITOR_DAY = "150"
+PER_SITE_DAY = "3000"
+
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "caff261f185042afb97ea98aee7f9ac6"
