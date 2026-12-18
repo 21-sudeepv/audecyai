@@ -5580,7 +5580,7 @@ const YOURS = [["Your past designs", "Load your released parts and the agents re
 
 function landing() {
   show(el("div", {class: "in"},
-    el("section", {class: "hero"}, el("h1", {}, "Describe the part. Get the drawing."), el("p", {}, "AI agents turn a plain request into a sized and checked machine part, with a 3D model and a workshop drawing for your engineer to approve."),
+    el("section", {class: "hero"}, el("h1", {}, "Your requirements. Designed in minutes."), el("p", {}, "AI agents turn a plain request into a sized and checked machine part, with a 3D model and a workshop drawing for your engineer to approve."),
       el("div", {class: "row"}, el("button", {class: "btn", onclick: () => jump("parts")}, "Choose a part"), out(AUDIT, "btn line", "Book a call"))),
     heroDemo(),
     el("section", {class: "band", id: "parts"}, el("div", {class: "lead"}, el("h2", {}, "300 parts to start from"), el("p", {}, "Six sectors, 50 parts in each. Pick one, set your own load and size, and see the 3D model and drawing change.")), catalogue(12)),
