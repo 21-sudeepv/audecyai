@@ -133,8 +133,8 @@ const HERO = { excavator: 'hlink', truck: 'fhub', tractor: 'bullgear', cylinder:
 
 // ------------------------------------------------------------------ project picker
 function renderProjects() {
-  main.innerHTML = `<div class="landing"><div class="pagehead"><div><h1>New NPI project</h1><p>Choose the product and model. Whole assemblies are designed together, like the boom and arm of an excavator or a truck chassis, and every part of them runs through the twelve gates: brief, archive, part decisions, design, assembly and drawing, CAD, DFM and DFA, Creo, plant fit, cost, FMEA and release.</p></div></div>
-  ${INDUSTRIES.map((ind) => `<div class="panel"><div class="panelhead"><h2>${esc(ind.name)}</h2><span class="count">${esc(ind.blurb)}</span></div><div class="panelbody"><div class="pgrid">${PRODUCTS.filter((p) => p.ind === ind.id).flatMap((p) => p.models.map((m) => `<button class="pcard" data-p="${p.id}" data-m="${m.id}"><div class="im"><img data-thumb="${assembliesFor(p.id)[0] ? `asm:${assembliesFor(p.id)[0].id}:${p.id}:${m.id}` : `${p.id}/${m.id}/${HERO[p.id]}`}" alt=""></div><div class="t"><b>${esc(p.name)}</b><span>${esc(m.name)}${assembliesFor(p.id).length ? ` · ${assembliesFor(p.id).map((a) => esc(a.name.toLowerCase())).join(', ')}` : ''}</span></div></button>`)).join('')}</div></div></div>`).join('')}</div>`;
+  main.innerHTML = `<div class="landing"><div class="pagehead"><div><h1>New NPI project</h1><p>Choose the product. Whole assemblies are designed together, like the boom and arm of an excavator or a truck chassis, and every part of them runs through the twelve gates: brief, archive, part decisions, design, assembly and drawing, CAD, DFM and DFA, Creo, plant fit, cost, FMEA and release. At the design gate each part offers two to four design options, built to different client requirements.</p></div></div>
+  ${INDUSTRIES.map((ind) => `<div class="panel"><div class="panelhead"><h2>${esc(ind.name)}</h2><span class="count">${esc(ind.blurb)}</span></div><div class="panelbody"><div class="pgrid">${PRODUCTS.filter((p) => p.ind === ind.id).map((p) => { const m = p.models[1] || p.models[0]; const nOpt = Math.min(4, p.models.length); return `<button class="pcard" data-p="${p.id}" data-m="${m.id}"><div class="im"><img data-thumb="${assembliesFor(p.id)[0] ? `asm:${assembliesFor(p.id)[0].id}:${p.id}:${m.id}` : `${p.id}/${m.id}/${HERO[p.id]}`}" alt=""></div><div class="t"><b>${esc(p.name)}</b><span>${assembliesFor(p.id).length ? `${esc(assembliesFor(p.id).map((a, i) => (i ? a.name.toLowerCase() : a.name)).join(', '))} · ` : ''}${nOpt > 1 ? `${nOpt} design options at the design gate` : esc(m.name)}</span></div></button>`; }).join('')}</div></div></div>`).join('')}</div>`;
   fillThumbs(main, thumbGetter);
   main.onclick = (e) => { const c = e.target.closest('.pcard'); if (c) { const p = productById(c.dataset.p); const a0 = assembliesFor(p.id)[0]; go(p.id, c.dataset.m, a0 ? a0.key : HERO[p.id] && allParts(p, modelSpec(p, c.dataset.m)).some((x) => x.id === HERO[p.id]) ? HERO[p.id] : firstPart(p, c.dataset.m), 'g1'); } };
 }
@@ -188,9 +188,20 @@ PAGES.g3 = (b) => {
 };
 
 // ------------------------------------------------------------------ G4 part design
+// Design options: the same part designed to two to four client requirements (the product's models), side by side.
+const OPT_LETTERS = 'ABCD';
+const optVal = (v) => (typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) < 100 ? String(v) : fmt(v)) : esc(String(v ?? '')));
+function designOptions(b) {
+  const rows = b.prod.models.slice(0, 4).map((m) => ({ m, ob: m.id === b.mdl.id ? b : bundle(b.prod.id, m.id, b.pt.id) })).filter((r) => r.ob);
+  if (rows.length < 2) return '';
+  const keys = b.prod.spec.slice(0, 3); const pk = b.f.params.filter((d) => !d.fixed).slice(0, 2);
+  const row = (l, v) => `<span class="orow"><i>${esc(l)}</i><b>${v}</b></span>`;
+  return panel('Design options', `<p class="hint" style="margin:0 0 10px">The same ${esc(b.pt.name.toLowerCase())}, designed to ${rows.length} different client requirements. Pick the option to carry forward; every gate after this one follows it.</p><div class="optgrid">${rows.map(({ m, ob }, i) => { const on = m.id === b.mdl.id; const fails = ob.ev.checks.filter((c) => !c.pass).length; return `<button class="optcard ${on ? 'on' : ''}" data-a="option" data-m="${m.id}" aria-pressed="${on}"><span class="oh"><b>Option ${OPT_LETTERS[i]}</b>${on ? tagOf('pass', 'Selected') : ''}</span><span class="os">${esc(m.name)}</span>${keys.map((k) => row(k.l, `${optVal(ob.ctx.s[k.k])} ${esc(k.u || '')}`)).join('')}${pk.map((d) => row(d.l, `${optVal(ob.ev.params[d.k])} ${esc(d.u || '')}`)).join('')}${row('Mass', `${fmt(ob.ev.mass)} kg`)}${row('Checks', fails ? `${ob.ev.checks.length - fails}/${ob.ev.checks.length}` : `All ${ob.ev.checks.length} pass`)}</button>`; }).join('')}</div>`, { right: `<span class="count">${rows.length} options</span>` });
+}
 PAGES.g4 = (b) => {
   const tr = b.st.designTrace;
   return head(b, 'g4', `${b.st.startFrom ? 'Started from ' + esc(b.st.startFrom) + '. ' : ''}The design agent proposes dimensions and material; the engine calculates every check and keeps the last passing design. Edit any value to see the checks move.`) + `
+  ${designOptions(b)}
   <div class="split"><div class="stack">
     ${panel('Design parameters', `<div class="form">${b.f.params.map((d) => `<label class="f"><span class="flab">${esc(d.l)} ${d.fixed ? '<span class="src src-default">interface</span>' : ''}</span>${d.list ? `<select data-p="${d.k}">${d.list.map((v) => `<option ${v === b.ev.params[d.k] ? 'selected' : ''}>${v}</option>`).join('')}</select>` : `<input type="number" step="${d.st || 'any'}" data-p="${d.k}" value="${b.ev.params[d.k]}" ${d.fixed ? 'disabled' : ''}>`}<span>${esc(d.u)}${d.list ? ', standard list' : ''}</span></label>`).join('')}<label class="f"><span class="flab">Material</span><select data-mat>${b.f.mats.map((k) => `<option value="${k}" ${k === b.matKey ? 'selected' : ''}>${esc(MATERIALS[k].name)}</option>`).join('')}</select><span>Sy ${b.ev.mat.Sy} MPa, Rs ${b.ev.mat.cost}/kg</span></label></div>
       <div class="arow" style="margin-top:10px"><button class="btn" data-a="solve">Engine solve</button><button class="btn" data-a="resize">Reset to sizing</button></div>`)}
@@ -368,6 +379,7 @@ PAGES.g12 = (b) => {
 async function busy(btn, label, fn) { const old = btn ? btn.innerHTML : ''; if (btn) { btn.disabled = true; btn.innerHTML = `<i class="spin"></i> ${label}`; } try { await fn(); } catch (e) { console.error(e); toast('Agent error: ' + e.message, 6000); } finally { if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = old; } } }
 const re = () => render();
 const A = {
+  option(el) { const R = route(); const p = productById(R.prod); const m = el.dataset.m; if (!p || !m || m === R.model) return; const ok = allParts(p, modelSpec(p, m)).some((x) => x.id === R.part && x.fam); go(R.prod, m, ok ? R.part : firstPart(p, m), 'g4'); },
   next(btn) { const i = GATES.findIndex((g) => g[0] === btn.dataset.g); const b = CUR; const map = { g1: 'reqDone', g3: 'bomDone' }; if (map[btn.dataset.g]) { b.st[map[btn.dataset.g]] = true; save(); } if (btn.dataset.g === 'g4' && !b.st.params) { b.st.params = { ...b.ev.params }; save(); } const R = route(); go(R.prod, R.model, R.part, GATES[i + 1][0]); },
   specreset() { const ps = pstate(CUR.prod.id, CUR.mdl.id); ps.spec = {}; ps.briefOut = null; save(); re(); },
   reqreset() { CUR.st.reqOverride = {}; save(); re(); },
